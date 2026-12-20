@@ -33,15 +33,16 @@ if ! git diff --cached --quiet; then
   git commit -m "Release ${TAG}"
 fi
 
+if ! git remote get-url origin >/dev/null 2>&1; then
+  git remote add origin "https://github.com/${OWNER}/${REPO}.git"
+fi
+
 if ! gh repo view "${OWNER}/${REPO}" >/dev/null 2>&1; then
   echo "== creating ${OWNER}/${REPO} =="
-  gh repo create "${OWNER}/${REPO}" --public --description "Firefox extension that keeps you signed out of Google, Microsoft, Meta and strips their tracking cookies" --source=. --remote=origin --push
-else
-  if ! git remote get-url origin >/dev/null 2>&1; then
-    git remote add origin "https://github.com/${OWNER}/${REPO}.git"
-  fi
-  git push -u origin main
+  gh repo create "${OWNER}/${REPO}" --public \
+    --description "Firefox extension that keeps you signed out of Google, Microsoft, Meta and strips their tracking cookies"
 fi
+git push -u origin main
 
 echo "== release ${TAG} =="
 if gh release view "${TAG}" --repo "${OWNER}/${REPO}" >/dev/null 2>&1; then
