@@ -2,9 +2,27 @@
 
 **Status: M1 MVP implemented.** Working Firefox MV3 extension (rules engine,
 background watcher/sweep, popup, options, onboarding, provider DB for 12
-platforms), 84 unit tests passing, static gates clean, `web-ext lint` clean,
+platforms), 86 unit tests passing, static gates clean, `web-ext lint` clean,
 and verified to install and initialize in Firefox 160. The live-Firefox
 integration harness from `docs/TESTING.md` is the next implementation step.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/popup.png" width="300" alt="Popup: protection status, today's removals, this site, kill session, per-platform switches, and the Scan for logins toggle" />
+  <img src="docs/screenshots/onboarding.png" width="440" alt="Onboarding: preset picker and what will change" />
+</p>
+
+<p align="center"><sub>Popup (left) and first-run onboarding (right).</sub></p>
+
+<details>
+<summary><strong>Options page</strong> — platform table, temporary allows, allowed sites, local removal log, advanced settings</summary>
+
+<img src="docs/screenshots/options.png" width="760" alt="Options: platform table, temporary allows, allowed sites, local removal log, advanced settings" />
+
+</details>
+
+Regenerate them with `npm run screenshots` (renders the real UI pages against a mock browser API in headless Chromium).
 
 ## Install
 
@@ -62,19 +80,6 @@ The same `megacorp-logout.xpi` file is shipped in two places so it can be instal
 4. Once the add-on is signed through AMO, regular Firefox can install the file persistently as well; the install button will then point at the signed AMO listing.
 
 - Build it yourself: `./scripts/build-xpi.sh` → `dist/megacorp-logout.xpi`.
-
-## Screenshots
-
-<p>
-  <img src="docs/screenshots/popup.png" width="280" alt="Popup: protection status, today's removals, this site, kill session, per-platform switches" />
-  <img src="docs/screenshots/onboarding.png" width="420" alt="Onboarding: preset picker and what will change" />
-</p>
-
-<img src="docs/screenshots/options.png" width="760" alt="Options: platform table, temporary allows, allowed sites, local removal log, advanced settings" />
-
-Regenerate them with `npm run screenshots` (renders the real UI pages against a mock browser API in headless Chromium).
-
----
 
 A Firefox extension (Manifest V3) that keeps the user *permanently signed out*
 of the big platforms (Google/Alphabet, Microsoft, Meta, and friends) and strips
