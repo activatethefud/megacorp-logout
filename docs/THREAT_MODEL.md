@@ -88,11 +88,18 @@ uBlock Origin (blocks pixel requests), strict tracking protection /
 multi-account containers, DNS filtering, and — where the threat warrants —
 Tor Browser.
 
-**Recommended browser:** [LibreWolf](https://librewolf.net/) — a privacy- and
-security-hardened Firefox fork with telemetry disabled, anti-fingerprinting
-defaults and stricter tracking protection. It also honours
+**Recommended browsers:** [LibreWolf](https://librewolf.net/) on desktop — a
+privacy- and security-hardened Firefox fork with telemetry disabled,
+anti-fingerprinting defaults and stricter tracking protection — and
+[IronFox](https://ironfoxoss.org/) on Android, a hardened Firefox fork for
+Android (Fenix/GeckoView). LibreWolf honours
 `xpinstall.signatures.required = false`, so this unsigned add-on can be
 installed from a file and kept across restarts (standard Firefox Release and
 Beta refuse unsigned persistent installs; ESR, Developer Edition and Nightly
-require the same preference). If you are choosing a browser for this add-on,
-use LibreWolf.
+require the same preference). IronFox ships with add-on installation disabled
+by default and `MOZ_REQUIRE_SIGNING` removed; enable *Settings → IronFox →
+IronFox settings → Security → Allow installation of add-ons* and set
+`xpinstall.signatures.required = false` in `about:config` for unsigned installs
+— at your own risk, as IronFox does not recommend unsigned add-ons. If you are
+choosing a browser for this add-on, use LibreWolf on desktop and IronFox on
+Android.

@@ -16,10 +16,14 @@ integration harness from `docs/TESTING.md` is the next implementation step.
 The same `megacorp-logout.xpi` file is shipped in two places so it can be installed from a file: it is tracked in the repo at [`dist/megacorp-logout.xpi`](dist/megacorp-logout.xpi) and attached to every GitHub release.
 
 > [!TIP]
-> **Recommended browser: [LibreWolf](https://librewolf.net/).**
-> LibreWolf is a privacy- and security-hardened Firefox fork (telemetry disabled, anti-fingerprinting defaults, tracking protection tuned for privacy) and it **honours `xpinstall.signatures.required = false`**, so this unsigned add-on can be installed from a file and kept across restarts — unlike standard Firefox Release/Beta, which block unsigned add-ons with no override. Current LibreWolf releases track Firefox (162.x at the time of writing), comfortably above this add-on's Firefox 142 minimum. If you care about the goals of this project enough to keep mega-corp logins out of your browser, LibreWolf is the browser this add-on is meant for.
+> **Recommended browsers: [LibreWolf](https://librewolf.net/) on desktop and [IronFox](https://ironfoxoss.org/) on Android.**
+> Both are privacy- and security-hardened Firefox forks (telemetry removed, tracking protection tuned for privacy) that let you install an unsigned add-on from a file — unlike standard Firefox Release/Beta, which block unsigned add-ons with no override.
+> - **LibreWolf (desktop)** honours `xpinstall.signatures.required = false`, so this unsigned `.xpi` installs from a file and stays across restarts. Current LibreWolf releases track Firefox (162.x at the time of writing), well above this add-on's Firefox 142 minimum.
+> - **IronFox (Android)** is a hardened Firefox fork for Android based on Fenix/GeckoView. Add-on installation is off by default: enable **Settings → IronFox → IronFox settings → Security → Allow installation of add-ons**. IronFox is built without Mozilla's `MOZ_REQUIRE_SIGNING` enforcement and allows unsigned installation via `xpinstall.signatures.required = false` in `about:config` — but the IronFox maintainers leave unsigned installation disabled by default and do not recommend it, so do it at your own risk.
+>
+> If you care about the goals of this project, LibreWolf (desktop) and IronFox (Android) are the browsers this add-on is meant for.
 
-### Install in LibreWolf (recommended)
+### Install in LibreWolf (desktop, recommended)
 
 1. Download `megacorp-logout.xpi` (either link above; right-click → *Save Link As…* if your browser tries to preview it).
 2. In LibreWolf, open `about:config` and set `xpinstall.signatures.required` to `false`.
@@ -29,6 +33,17 @@ The same `megacorp-logout.xpi` file is shipped in two places so it can be instal
 
 > [!NOTE]
 > `xpinstall.signatures.required = false` disables Mozilla's add-on signature check for *all* add-ons in that profile, so only install `.xpi` files from sources you trust. LibreWolf maintainers confirm this install path in [issue #2017](https://codeberg.org/librewolf/issues/issues/2017) and [issue #1714](https://codeberg.org/librewolf/issues/issues/1714); standard Firefox Release/Beta ignore that preference.
+
+### Install in IronFox (Android, recommended)
+
+1. Download `megacorp-logout.xpi` on the phone (either link above; Chrome or your file manager is fine).
+2. In IronFox, open **Settings → IronFox → IronFox settings → Security** and enable **Allow installation of add-ons**.
+3. Unsigned add-ons are still blocked by default even after that toggle: open `about:config` in IronFox and set `xpinstall.signatures.required` to `false` (IronFox ships with `MOZ_REQUIRE_SIGNING` disabled precisely so this preference can be honoured, at your own risk).
+4. Open the downloaded `.xpi` with IronFox (in your file manager: long-press → Open with → IronFox; or open the download link in IronFox) and confirm the install prompt.
+5. If IronFox refuses the download origin, add it to the allowed-install sources in `about:config` via the `xpinstall.whitelist.add.*` preferences (see IronFox's `ironfox.cfg`), or wait for the AMO-signed release.
+
+> [!NOTE]
+> IronFox is deliberately conservative about add-ons: the maintainers state that installation is disabled by default out of privacy/security concern and that unsigned add-ons are not recommended. Enabling it lowers that guard for *all* add-ons in the browser, so only install `.xpi` files you trust. Once this add-on is signed through AMO, installing it in IronFox is a single toggle with no unsigned workaround.
 
 ### Install in Firefox (ESR / Developer Edition / Nightly)
 
@@ -47,6 +62,17 @@ The same `megacorp-logout.xpi` file is shipped in two places so it can be instal
 4. Once the add-on is signed through AMO, regular Firefox can install the file persistently as well; the install button will then point at the signed AMO listing.
 
 - Build it yourself: `./scripts/build-xpi.sh` → `dist/megacorp-logout.xpi`.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/popup.png" width="280" alt="Popup: protection status, today's removals, this site, kill session, per-platform switches" />
+  <img src="docs/screenshots/onboarding.png" width="420" alt="Onboarding: preset picker and what will change" />
+</p>
+
+<img src="docs/screenshots/options.png" width="760" alt="Options: platform table, temporary allows, allowed sites, local removal log, advanced settings" />
+
+Regenerate them with `npm run screenshots` (renders the real UI pages against a mock browser API in headless Chromium).
 
 ---
 

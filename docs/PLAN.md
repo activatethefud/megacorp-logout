@@ -69,7 +69,7 @@ A Firefox extension that:
 
 | Decision | Choice | Why |
 |---|---|---|
-| Target | Firefox-family, MV3, AMO listed; **LibreWolf recommended** | Firefox MV3 keeps blocking `webRequest` (unlike Chrome) which we need for M2; containers are Firefox-only; LibreWolf is a privacy-hardened Firefox fork that honours `xpinstall.signatures.required=false`, so the unsigned add-on installs permanently from a file (Firefox Release/Beta block it) |
+| Target | Firefox-family, MV3, AMO listed; **LibreWolf (desktop) and IronFox (Android) recommended** | Firefox MV3 keeps blocking `webRequest` (unlike Chrome) which we need for M2; containers are Firefox-only; LibreWolf honours `xpinstall.signatures.required=false`, so the unsigned add-on installs permanently from a file (Firefox Release/Beta block it); IronFox is the hardened Firefox fork for Android (add-on installation + unsigned installs are opt-in in its settings/about:config) |
 | Chrome port | Not planned | No container API, no blocking webRequest in MV3, DNR rule caps |
 | Default provider preset | **Core**: Google/Alphabet, Microsoft, Meta | The request's "big platforms"; extended set (Amazon, Apple, X, TikTok, LinkedIn*, Pinterest, Reddit, Snap, Yandex, Yahoo…) selectable in onboarding |
 | \*LinkedIn | Separate toggle from Microsoft (it is a Microsoft company, but people want it separately) | Per-provider granularity |
