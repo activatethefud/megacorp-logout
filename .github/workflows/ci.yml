@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: npm test
+      - name: Static gates
+        run: npm run gate:network
+      - name: Lint extension
+        run: npx --yes web-ext@latest lint --source-dir . --output text
+      - name: Build xpi
+        run: ./scripts/build-xpi.sh
+      - name: Upload xpi artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: megacorp-logout-xpi
+          path: dist/megacorp-logout.xpi
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build xpi
+        run: ./scripts/build-xpi.sh
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "MegaCorp Logout ${TAG#v}" \
+              --notes "Built from ${GITHUB_SHA}. Unsigned until AMO review; see the README install section."
+          gh release upload "$TAG" dist/megacorp-logout.xpi --clobber

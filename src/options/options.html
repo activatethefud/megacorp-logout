@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MegaCorp Logout — Options</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>MegaCorp Logout</h1>
+      <span id="statusPill" class="pill">…</span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Platforms</h2>
+        <p class="muted">
+          Enabled platforms are kept signed out: their login and tracking cookies are removed as soon as they
+          appear. <em>Allow</em> permanently exempts a platform (for example while you need an account for a
+          project); revoke it to resume enforcement.
+        </p>
+        <table class="table" id="providersTable">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Preset</th>
+              <th>Hosts</th>
+              <th>Rules</th>
+              <th>Removed</th>
+              <th>Enabled</th>
+              <th>Allow</th>
+            </tr>
+          </thead>
+          <tbody id="providersBody"></tbody>
+        </table>
+        <div id="engineErrors" class="errors hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>Temporary allows</h2>
+        <p class="muted">Time-boxed sign-in windows. They end automatically when the timer runs out.</p>
+        <ul id="tempList" class="plain list"></ul>
+        <p id="tempEmpty" class="muted">None active.</p>
+      </section>
+
+      <section class="card">
+        <h2>Permanently allowed sites</h2>
+        <p class="muted">
+          Cookies on these hostnames are left alone by every platform (useful for a site whose logged-in
+          features you need).
+        </p>
+        <div class="row add-row">
+          <input id="siteInput" type="text" placeholder="example.com" aria-label="Hostname to allow" />
+          <button id="addSiteBtn" type="button" class="primary">Add site</button>
+        </div>
+        <ul id="siteList" class="plain list"></ul>
+        <p id="siteEmpty" class="muted">No sites allowed.</p>
+      </section>
+
+      <section class="card">
+        <h2>Removal log</h2>
+        <p class="muted">
+          Local only. Cookie names and domains are recorded, never cookie values.
+        </p>
+        <div class="row toolbar">
+          <button id="refreshLogBtn" type="button">Refresh</button>
+          <button id="exportLogBtn" type="button">Export JSON</button>
+          <button id="clearLogBtn" type="button" class="danger">Clear log</button>
+          <span id="logSummary" class="muted"></span>
+        </div>
+        <div class="log-wrap">
+          <table class="table log-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Action</th>
+                <th>Platform</th>
+                <th>Cookie</th>
+                <th>Host</th>
+                <th>Partition</th>
+                <th>Store</th>
+                <th>Rule</th>
+              </tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Advanced</h2>
+        <div class="setting-row">
+          <label for="intervalSelect">Sweep interval</label>
+          <select id="intervalSelect">
+            <option value="1">Every minute</option>
+            <option value="5">Every 5 minutes</option>
+            <option value="15">Every 15 minutes</option>
+            <option value="30">Every 30 minutes</option>
+            <option value="60">Every hour</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="aggressiveToggle">
+            Aggressive mode: also remove functional cookies (consent/locale/anti-CSRF)
+          </label>
+          <input id="aggressiveToggle" type="checkbox" />
+        </div>
+        <div class="setting-row">
+          <label for="killSwitchToggle">Pause all protection (kill switch)</label>
+          <input id="killSwitchToggle" type="checkbox" />
+        </div>
+        <p class="muted">
+          Aggressive mode can cause consent-dialog loops on some sites. Leave it off unless you know why you
+          need it.
+        </p>
+        <div class="row toolbar">
+          <button id="sweepNowBtn" type="button" class="primary">Sweep now</button>
+          <span id="actionNote" class="muted" role="status"></span>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

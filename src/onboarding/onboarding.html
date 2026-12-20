@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome — MegaCorp Logout</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card intro">
+        <h1>MegaCorp Logout</h1>
+        <p>
+          This addon keeps you <strong>signed out</strong> of the big platforms — Google, Microsoft, Meta and
+          any others you choose — and removes the tracking cookies they leave on every site you visit.
+        </p>
+        <ul class="bullets">
+          <li>Cookie names and domains are matched against a bundled rule list. Nothing is sent anywhere.</li>
+          <li>Login and tracking cookies are removed the moment they appear, and swept again periodically.</li>
+          <li>Consent, locale and anti-CSRF cookies are kept so sites keep working normally.</li>
+          <li>No telemetry, no network requests, no page-content access. Log stays in your browser.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="presetStep">
+        <h2>Choose what to protect against</h2>
+        <label class="preset">
+          <input type="radio" name="preset" value="core" checked />
+          <span>
+            <strong>Core (recommended)</strong><br />
+            <span class="muted" id="coreNames">Google / Alphabet, Microsoft, Meta</span>
+          </span>
+        </label>
+        <label class="preset">
+          <input type="radio" name="preset" value="extended" />
+          <span>
+            <strong>Core + Extended</strong><br />
+            <span class="muted" id="extendedNames">Also Amazon, Apple, X, TikTok, LinkedIn, Reddit, Pinterest, Yandex, Yahoo</span>
+          </span>
+        </label>
+        <p class="muted">
+          You can fine-tune every platform later in Options. Nothing is enabled until you press Start.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>What will change</h2>
+        <p>
+          You will be signed out of these platforms everywhere, so things that need an account — Gmail, Drive,
+          Teams, Outlook, Facebook, Instagram, YouTube comments — won't work while signed out. That is the
+          point.
+        </p>
+        <p class="muted">
+          Need an account for a task? Open the popup and use <em>Allow 15m</em> for a temporary window, or add a
+          permanent exception in Options. You can also pause everything with the kill switch.
+        </p>
+        <p class="muted">
+          This addon does not hide your IP address or stop browser fingerprinting. Pair it with Firefox's
+          strict tracking protection (and a trustworthy network) for stronger privacy.
+        </p>
+      </section>
+
+      <div class="row actions">
+        <button id="startBtn" type="button" class="primary">Start protection</button>
+      </div>
+
+      <section id="resultCard" class="card hidden">
+        <h2>Protection active</h2>
+        <p id="resultText"></p>
+        <div class="row actions">
+          <button id="optionsBtn" type="button">Open options</button>
+          <button id="closeBtn" type="button" class="primary">Done</button>
+        </div>
+      </section>
+
+      <div id="errorText" class="errors hidden"></div>
+    </main>
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>

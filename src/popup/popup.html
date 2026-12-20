@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MegaCorp Logout</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="row spread">
+      <h1>MegaCorp Logout</h1>
+      <span id="statusPill" class="pill">…</span>
+    </header>
+
+    <div id="tempBanner" class="banner hidden">
+      <span id="tempText"></span>
+      <button id="revokeTempBtn" type="button">Revoke</button>
+    </div>
+
+    <section class="card">
+      <div class="total"><span id="totalRemoved">0</span> <span class="muted">cookies removed this session</span></div>
+      <ul id="providerCounts" class="plain counts"></ul>
+    </section>
+
+    <section class="card">
+      <h2>This site</h2>
+      <div id="siteHost" class="host">—</div>
+      <div id="siteProviders" class="chips"></div>
+      <ul id="siteRecent" class="plain recent"></ul>
+    </section>
+
+    <section class="row actions">
+      <button id="killBtn" type="button" class="primary grow">Kill session now</button>
+      <button id="sweepBtn" type="button">Sweep</button>
+    </section>
+    <div id="actionNote" class="note muted" role="status"></div>
+
+    <section class="card">
+      <h2>Protection</h2>
+      <ul id="providersList" class="plain providers"></ul>
+    </section>
+
+    <footer class="row spread">
+      <a href="#" id="optionsLink">Options</a>
+      <button id="pauseBtn" type="button">Pause protection</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

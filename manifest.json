@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "MegaCorp Logout",
+  "version": "0.1.0",
+  "description": "Keeps you signed out of Google, Microsoft, Meta and other big platforms and removes their tracking cookies.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "megacorp-logout@nikola.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["cookies", "storage", "alarms", "activeTab"],
+  "background": {
+    "scripts": ["src/background/index.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "MegaCorp Logout",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-19",
+  "providers": [
+    {
+      "id": "google",
+      "name": "Google / Alphabet",
+      "preset": "core",
+      "defaultEnabled": true,
+      "hosts": [
+        "google.com",
+        "youtube.com",
+        "gmail.com",
+        "gstatic.com",
+        "googleusercontent.com",
+        "doubleclick.net",
+        "googlesyndication.com",
+        "google-analytics.com",
+        "googletagmanager.com",
+        "googleadservices.com",
+        "youtube-nocookie.com"
+      ],
+      "cookies": [
+        {
+          "id": "google.auth.session",
+          "kind": "auth",
+          "names": [
+            "SID",
+            "HSID",
+            "SSID",
+            "APISID",
+            "SAPISID",
+            "SIDCC",
+            "OSID",
+            "LSID",
+            "__Host-GAPS",
+            "ACCOUNT_CHOOSER",
+            "LOGIN_INFO",
+            "__Secure-1PSID",
+            "__Secure-3PSID",
+            "__Secure-1PAPISID",
+            "__Secure-3PAPISID",
+            "__Secure-1PSIDTS",
+            "__Secure-3PSIDTS",
+            "__Secure-1PSIDCC",
+            "__Secure-3PSIDCC",
+            "__Secure-OSID"
+          ],
+          "hosts": ["google.com", "youtube.com", "gmail.com"],
+          "note": "Seed signatures from Google identity cookie documentation; verify with live capture."
+        },
+        {
+          "id": "google.tracker.google",
+          "kind": "tracker",
+          "names": ["NID", "ANID", "1P_JAR", "PREF"],
+          "hosts": ["google.com"],
+          "note": "PREF reclassified as tracker; carries ad-personalization signal as well as prefs."
+        },
+        {
+          "id": "google.tracker.doubleclick",
+          "kind": "tracker",
+          "names": ["IDE", "DSID"],
+          "hosts": ["doubleclick.net"]
+        },
+        {
+          "id": "google.tracker.youtube",
+          "kind": "tracker",
+          "names": ["YSC", "VISITOR_INFO1_LIVE"],
+          "hosts": ["youtube.com"]
+        },
+        {
+          "id": "google.tracker.pixels",
+          "kind": "tracker",
+          "scope": "anyHost",
+          "names": [
+            "_ga",
+            "_gid",
+            "_gat",
+            "_gac_*",
+            "_gcl_au",
+            "_gcl_aw",
+            "_gcl_dc",
+            "__gads",
+            "__gpi"
+          ],
+          "note": "Set by gtag/AdSense on arbitrary sites."
+        },
+        {
+          "id": "google.functional.consent",
+          "kind": "functional",
+          "names": ["SOCS", "CONSENT", "AEC", "SEARCH_SAMESITE", "VISITOR_PRIVACY_METADATA"],
+          "hosts": ["google.com", "youtube.com"]
+        },
+        {
+          "id": "google.functional.doubleclick",
+          "kind": "functional",
+          "names": ["test_cookie"],
+          "hosts": ["doubleclick.net"]
+        }
+      ],
+      "storage": {
+        "origins": ["accounts.google.com", "myaccount.google.com", "google.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "preset": "core",
+      "defaultEnabled": true,
+      "hosts": [
+        "microsoft.com",
+        "live.com",
+        "microsoftonline.com",
+        "office.com",
+        "outlook.com",
+        "bing.com",
+        "msn.com",
+        "sharepoint.com",
+        "onedrive.com",
+        "skype.com",
+        "msads.net",
+        "clarity.ms",
+        "bing.net",
+        "live.net",
+        "office365.com"
+      ],
+      "cookies": [
+        {
+          "id": "microsoft.auth.session",
+          "kind": "auth",
+          "names": [
+            "ESTSAUTH",
+            "ESTSAUTHPERSISTENT",
+            "ESTSAUTHLIGHT",
+            "RPSAuth",
+            "RPSSecAuth",
+            "SignInStateCookie",
+            "__Host-MSAAUTH",
+            "MSAAUTH"
+          ],
+          "hosts": [
+            "login.live.com",
+            "login.microsoftonline.com",
+            "microsoft.com",
+            "live.com",
+            "office.com",
+            "outlook.com",
+            "microsoftonline.com",
+            "sharepoint.com",
+            "office365.com"
+          ],
+          "note": "AAD/MSA sign-in cookies; verify with live capture."
+        },
+        {
+          "id": "microsoft.tracker.bing",
+          "kind": "tracker",
+          "names": [
+            "MUID",
+            "MUIDB",
+            "_EDGE_S",
+            "_EDGE_V",
+            "ANONCHK",
+            "CLID",
+            "SM",
+            "MR",
+            "MSCC",
+            "MSFPC",
+            "SRCHUSR",
+            "SRCHD",
+            "_SS"
+          ],
+          "hosts": ["microsoft.com", "bing.com", "live.com", "msn.com", "microsoftonline.com"]
+        },
+        {
+          "id": "microsoft.tracker.pixels",
+          "kind": "tracker",
+          "scope": "anyHost",
+          "names": ["_uetvid", "_uetsid", "_uetmsclkid", "_clck", "_clsk"],
+          "note": "Bing UET and Microsoft Clarity on arbitrary sites."
+        },
+        {
+          "id": "microsoft.functional",
+          "kind": "functional",
+          "names": ["XSRF-TOKEN", "locale"],
+          "hosts": ["microsoftonline.com", "microsoft.com", "live.com", "office.com"]
+        }
+      ],
+      "storage": {
+        "origins": ["login.live.com", "login.microsoftonline.com", "microsoftonline.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "preset": "core",
+      "defaultEnabled": true,
+      "hosts": [
+        "facebook.com",
+        "facebook.net",
+        "instagram.com",
+        "threads.net",
+        "whatsapp.com",
+        "whatsapp.net",
+        "messenger.com",
+        "meta.com",
+        "fbcdn.net",
+        "fbsbx.com",
+        "connect.facebook.net"
+      ],
+      "cookies": [
+        {
+          "id": "meta.auth.session",
+          "kind": "auth",
+          "names": ["c_user", "xs", "m_user", "i_user", "sessionid", "ds_user_id"],
+          "hosts": ["facebook.com", "instagram.com", "threads.net", "messenger.com", "whatsapp.com", "meta.com"],
+          "note": "Facebook/Instagram session cookies; verify with live capture."
+        },
+        {
+          "id": "meta.tracker",
+          "kind": "tracker",
+          "names": [
+            "datr",
+            "sb",
+            "fr",
+            "act",
+            "wd",
+            "presence",
+            "spin",
+            "mid",
+            "ig_did",
+            "ig_nrcb",
+            "m_pixel_ratio"
+          ],
+          "hosts": ["facebook.com", "instagram.com", "threads.net", "messenger.com", "meta.com"]
+        },
+        {
+          "id": "meta.tracker.pixels",
+          "kind": "tracker",
+          "scope": "anyHost",
+          "names": ["_fbp", "_fbc"],
+          "note": "Meta Pixel cookies set on arbitrary sites."
+        },
+        {
+          "id": "meta.functional",
+          "kind": "functional",
+          "names": ["csrftoken", "locale", "dpr"],
+          "hosts": ["facebook.com", "instagram.com", "threads.net"]
+        }
+      ],
+      "storage": {
+        "origins": ["facebook.com", "instagram.com", "threads.net"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": [
+        "amazon.com",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.rs",
+        "amazon-adsystem.com",
+        "alexa.com"
+      ],
+      "cookies": [
+        {
+          "id": "amazon.auth.session",
+          "kind": "auth",
+          "names": ["session-id", "session-token", "ubid-main", "x-main", "at-main", "sess-at-main"],
+          "hosts": ["amazon.com", "amazon.co.uk", "amazon.de", "amazon.rs"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "amazon.tracker.ads",
+          "kind": "tracker",
+          "names": ["ad-id", "ad-privacy"],
+          "hosts": ["amazon-adsystem.com", "amazon.com"]
+        }
+      ],
+      "storage": {
+        "origins": ["amazon.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["apple.com", "icloud.com", "itunes.com", "mzstatic.com"],
+      "cookies": [
+        {
+          "id": "apple.auth.session",
+          "kind": "auth",
+          "names": ["myacinfo", "dssid2", "dqsid", "X-APPLE-WEBAUTH-*"],
+          "hosts": ["apple.com", "icloud.com", "itunes.com"],
+          "note": "Verify with live capture."
+        }
+      ],
+      "storage": {
+        "origins": ["appleid.apple.com", "icloud.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "x",
+      "name": "X / Twitter",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["x.com", "twitter.com", "twimg.com", "t.co"],
+      "cookies": [
+        {
+          "id": "x.auth.session",
+          "kind": "auth",
+          "names": ["auth_token", "ct0", "twid"],
+          "hosts": ["x.com", "twitter.com"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "x.tracker",
+          "kind": "tracker",
+          "names": ["guest_id", "personalization_id", "muc"],
+          "hosts": ["x.com", "twitter.com", "t.co"]
+        }
+      ],
+      "storage": {
+        "origins": ["x.com", "twitter.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok / ByteDance",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["tiktok.com", "byteoversea.com", "tiktokv.com", "ttwstatic.com"],
+      "cookies": [
+        {
+          "id": "tiktok.auth.session",
+          "kind": "auth",
+          "names": ["sessionid", "sessionid_ss", "sid_tt", "uid_tt", "passport_csrf_token"],
+          "hosts": ["tiktok.com"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "tiktok.tracker",
+          "kind": "tracker",
+          "names": ["tt_webid", "tt_webid_v2", "msToken", "s_v_web_id", "_ttp", "ttwid"],
+          "hosts": ["tiktok.com", "byteoversea.com", "tiktokv.com"]
+        },
+        {
+          "id": "tiktok.tracker.pixel",
+          "kind": "tracker",
+          "scope": "anyHost",
+          "names": ["_ttp"],
+          "note": "TikTok pixel cookie on arbitrary sites."
+        }
+      ],
+      "storage": {
+        "origins": ["tiktok.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["linkedin.com", "licdn.com", "lnkd.in"],
+      "cookies": [
+        {
+          "id": "linkedin.auth.session",
+          "kind": "auth",
+          "names": ["li_at", "JSESSIONID", "liap"],
+          "hosts": ["linkedin.com"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "linkedin.tracker",
+          "kind": "tracker",
+          "names": ["bcookie", "bscookie", "lidc", "UserMatchHistory", "AnalyticsSyncHistory"],
+          "hosts": ["linkedin.com", "licdn.com"]
+        },
+        {
+          "id": "linkedin.tracker.pixel",
+          "kind": "tracker",
+          "scope": "anyHost",
+          "names": ["li_fat_id"],
+          "note": "LinkedIn ads first-party cookie on arbitrary sites."
+        }
+      ],
+      "storage": {
+        "origins": ["linkedin.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["reddit.com", "redd.it", "redditmedia.com", "redditstatic.com"],
+      "cookies": [
+        {
+          "id": "reddit.auth.session",
+          "kind": "auth",
+          "names": ["reddit_session", "token_v2"],
+          "hosts": ["reddit.com"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "reddit.tracker",
+          "kind": "tracker",
+          "names": ["loid"],
+          "hosts": ["reddit.com"]
+        }
+      ],
+      "storage": {
+        "origins": ["reddit.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["pinterest.com", "pinimg.com"],
+      "cookies": [
+        {
+          "id": "pinterest.auth.session",
+          "kind": "auth",
+          "names": ["_pinterest_sess", "_auth"],
+          "hosts": ["pinterest.com"],
+          "note": "Verify with live capture."
+        }
+      ],
+      "storage": {
+        "origins": ["pinterest.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "yandex",
+      "name": "Yandex",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["yandex.com", "yandex.ru", "ya.ru", "yastatic.net", "mc.yandex.ru"],
+      "cookies": [
+        {
+          "id": "yandex.auth.session",
+          "kind": "auth",
+          "names": ["Session_id", "sessionid2", "yandex_login"],
+          "hosts": ["yandex.com", "yandex.ru", "ya.ru"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "yandex.tracker",
+          "kind": "tracker",
+          "names": ["yandexuid", "yuidss", "i", "ym_uid", "_ym_uid", "_ym_isad", "_ym_d"],
+          "hosts": ["yandex.com", "yandex.ru", "ya.ru", "mc.yandex.ru"]
+        }
+      ],
+      "storage": {
+        "origins": ["yandex.com", "yandex.ru"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo",
+      "preset": "extended",
+      "defaultEnabled": false,
+      "hosts": ["yahoo.com", "yahoo.net", "yimg.com"],
+      "cookies": [
+        {
+          "id": "yahoo.auth.session",
+          "kind": "auth",
+          "names": ["A1", "A3", "APID"],
+          "hosts": ["yahoo.com"],
+          "note": "Verify with live capture."
+        },
+        {
+          "id": "yahoo.tracker",
+          "kind": "tracker",
+          "names": ["A1S", "B"],
+          "hosts": ["yahoo.com"]
+        }
+      ],
+      "storage": {
+        "origins": ["yahoo.com"],
+        "localStorageKeys": [],
+        "indexedDB": true
+      }
+    }
+  ]
+}
