@@ -1,7 +1,9 @@
 node_modules/
 web-ext-artifacts/
-dist/
+dist/*
+!dist/megacorp-logout.xpi
 *.xpi
+!dist/megacorp-logout.xpi
 .DS_Store
 *.swp
 .env

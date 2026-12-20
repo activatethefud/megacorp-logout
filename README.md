@@ -9,11 +9,19 @@ integration harness from `docs/TESTING.md` is the next implementation step.
 ## Install
 
 [![Install MegaCorp Logout for Firefox](docs/install-button.svg)](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)
+[![Install from file](docs/install-file-button.svg)](https://github.com/activatethefud/megacorp-logout/raw/main/dist/megacorp-logout.xpi)
 
-**→ [Download and install the latest `.xpi`](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)** (Firefox 142+)
+**→ [Download the latest release `.xpi`](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)** · **→ [Download `dist/megacorp-logout.xpi` from the repo](https://github.com/activatethefud/megacorp-logout/raw/main/dist/megacorp-logout.xpi)** (Firefox 142+)
 
-- The release `.xpi` is **unsigned until the add-on is signed through AMO** (Mozilla Add-ons). On standard Firefox release, load it for the session via `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick `megacorp-logout.xpi`. On Firefox Developer Edition / Nightly / Beta (or with `xpinstall.signatures.required` set to `false`) it installs persistently.
-- Once the AMO listing is live, this button will point at the signed AMO install page.
+The same `megacorp-logout.xpi` file is shipped in two places so it can be installed from a file: it is tracked in the repo at [`dist/megacorp-logout.xpi`](dist/megacorp-logout.xpi) and attached to every GitHub release.
+
+### Install from a downloaded file
+
+1. Download `megacorp-logout.xpi` (either link above; right-click → *Save Link As…* if your browser tries to preview it).
+2. **Standard Firefox (release):** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → select the `.xpi`. It works until Firefox is restarted, because the add-on is not yet signed by Mozilla.
+3. **Firefox Developer Edition / Nightly / Beta** (or ESR with `xpinstall.signatures.required` set to `false` in `about:config`): open `about:addons` → gear icon → **Install Add-on From File…** (or drag the `.xpi` into the Firefox window). It stays installed across restarts.
+4. Once the add-on is signed through AMO, regular Firefox can install the file persistently as well; the install button will then point at the signed AMO listing.
+
 - Build it yourself: `./scripts/build-xpi.sh` → `dist/megacorp-logout.xpi`.
 
 ---
