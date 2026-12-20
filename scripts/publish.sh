@@ -19,7 +19,7 @@ gh auth status >/dev/null
 echo "== tests / gates / lint =="
 npm test
 npm run gate:network
-npx --yes web-ext@latest lint --source-dir . --output text
+npm run lint
 
 echo "== build xpi =="
 ./scripts/build-xpi.sh

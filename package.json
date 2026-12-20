@@ -6,7 +6,7 @@
   "description": "Firefox extension that keeps you signed out of the big platforms and strips their tracking cookies",
   "scripts": {
     "test": "node --test tests/unit/*.test.js",
-    "lint": "web-ext lint --source-dir .",
+    "lint": "npx --yes web-ext@latest lint --source-dir . --output text --ignore-files \"docs/**\" \"tests/**\" \"tools/**\" \"scripts/**\" \".github/**\" \"README.md\" \"AGENTS.md\" \"package.json\" \"package-lock.json\" \".gitignore\" \"dist/**\" \"web-ext-artifacts/**\"",
     "build": "./scripts/build-xpi.sh",
     "icons": "node tools/make-icons.mjs",
     "gate:network": "node tests/scripts/gate-network.mjs"

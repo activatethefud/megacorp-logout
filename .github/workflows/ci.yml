@@ -22,7 +22,7 @@ jobs:
       - name: Static gates
         run: npm run gate:network
       - name: Lint extension
-        run: npx --yes web-ext@latest lint --source-dir . --output text
+        run: npm run lint
       - name: Build xpi
         run: ./scripts/build-xpi.sh
       - name: Upload xpi artifact
