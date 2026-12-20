@@ -15,11 +15,20 @@ integration harness from `docs/TESTING.md` is the next implementation step.
 
 The same `megacorp-logout.xpi` file is shipped in two places so it can be installed from a file: it is tracked in the repo at [`dist/megacorp-logout.xpi`](dist/megacorp-logout.xpi) and attached to every GitHub release.
 
+> [!WARNING]
+> **Unsigned add-on — persistent installation requires Firefox ESR or a Developer/Nightly build.**
+> MegaCorp Logout is **not signed by Mozilla** yet. Firefox Release and Beta refuse to install unsigned add-ons persistently and provide **no preference to override this**. To install this `.xpi` from a file and keep it across restarts, you need one of:
+> - **Firefox ESR** — a version ≥ 142 (current ESR is 153.x), with `xpinstall.signatures.required` set to `false` in `about:config`;
+> - **Firefox Developer Edition** or **Firefox Nightly**, with `xpinstall.signatures.required` set to `false` in `about:config`;
+> - an unbranded Firefox build, which exposes the same preference.
+>
+> On standard Firefox Release (and Beta) the only option is a **temporary load** through `about:debugging`, which is removed when Firefox restarts. This matches Mozilla's extension-signing policy: Release and Beta have no signature override; ESR, Developer Edition and Nightly expose `xpinstall.signatures.required`.
+
 ### Install from a downloaded file
 
 1. Download `megacorp-logout.xpi` (either link above; right-click → *Save Link As…* if your browser tries to preview it).
-2. **Standard Firefox (release):** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → select the `.xpi`. It works until Firefox is restarted, because the add-on is not yet signed by Mozilla.
-3. **Firefox Developer Edition / Nightly / Beta** (or ESR with `xpinstall.signatures.required` set to `false` in `about:config`): open `about:addons` → gear icon → **Install Add-on From File…** (or drag the `.xpi` into the Firefox window). It stays installed across restarts.
+2. **Firefox ESR ≥ 142, Developer Edition or Nightly:** set `xpinstall.signatures.required` to `false` in `about:config`, then open `about:addons` → gear icon → **Install Add-on From File…** (or drag the `.xpi` into the Firefox window). It stays installed across restarts. (Plain Beta does not allow this — only ESR, Developer Edition, Nightly and unbranded builds do.)
+3. **Standard Firefox (Release or Beta):** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → select the `.xpi`. It works until Firefox is restarted, because the add-on is not signed.
 4. Once the add-on is signed through AMO, regular Firefox can install the file persistently as well; the install button will then point at the signed AMO listing.
 
 - Build it yourself: `./scripts/build-xpi.sh` → `dist/megacorp-logout.xpi`.
