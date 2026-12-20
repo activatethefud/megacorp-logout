@@ -43,7 +43,11 @@
 
     <footer class="row spread">
       <a href="#" id="optionsLink">Options</a>
-      <button id="pauseBtn" type="button">Pause protection</button>
+      <label class="switch-wrap" for="scanToggle">
+        <span id="scanLabel">Scan for logins</span>
+        <input id="scanToggle" type="checkbox" checked />
+        <span class="slider" aria-hidden="true"></span>
+      </label>
     </footer>
 
     <script type="module" src="popup.js"></script>

@@ -237,16 +237,19 @@ $("aggressiveToggle").addEventListener("change", async () => {
 });
 
 $("killSwitchToggle").addEventListener("change", async () => {
-  await send({ type: "setKillSwitch", value: $("killSwitchToggle").checked });
+  const off = $("killSwitchToggle").checked;
+  const result = await send({ type: "setKillSwitch", value: off });
   await refresh();
-  note($("killSwitchToggle").checked ? "Protection paused." : "Protection resumed.");
+  if (off) note("Scanning off. Cookies are left alone.");
+  else note(`Scanning on. Scanned ${result?.summary?.scanned ?? 0}, removed ${result?.summary?.removed ?? 0}.`);
 });
 
 $("sweepNowBtn").addEventListener("click", async () => {
   note("Sweeping…");
   const result = await send({ type: "sweepNow" });
   if (result?.ok) {
-    note(`Scanned ${result.summary?.scanned ?? 0}, removed ${result.summary?.removed ?? 0}.`);
+    if (result.summary?.paused) note("Scanning is off. Turn protection on to sweep.");
+    else note(`Scanned ${result.summary?.scanned ?? 0}, removed ${result.summary?.removed ?? 0}.`);
   }
   await refresh();
 });

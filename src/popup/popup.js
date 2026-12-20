@@ -73,8 +73,12 @@ function renderProviders(state) {
 function renderState(state) {
   const paused = state.settings.killSwitch;
   const pill = $("statusPill");
-  pill.textContent = paused ? "Paused" : "Protected";
+  pill.textContent = paused ? "Off" : "Protected";
   pill.className = `pill ${paused ? "paused" : "ok"}`;
+
+  const toggle = $("scanToggle");
+  toggle.checked = !paused;
+  $("scanLabel").textContent = paused ? "Scanning off" : "Scan for logins";
 
   $("totalRemoved").textContent = String(state.counters.total ?? 0);
 
@@ -91,8 +95,15 @@ function renderState(state) {
 
   const temp = state.allow.tempProviders;
   const banner = $("tempBanner");
-  if (temp.length > 0) {
+  if (paused) {
     banner.classList.remove("hidden");
+    banner.classList.add("paused");
+    $("tempText").textContent = "Scanning is off. Cookies are not being checked or removed.";
+    $("revokeTempBtn").classList.add("hidden");
+  } else if (temp.length > 0) {
+    banner.classList.remove("hidden");
+    banner.classList.remove("paused");
+    $("revokeTempBtn").classList.remove("hidden");
     const names = temp
       .map((entry) => {
         const provider = state.providers.find((p) => p.id === entry.providerId);
@@ -108,6 +119,7 @@ function renderState(state) {
     };
   } else {
     banner.classList.add("hidden");
+    banner.classList.remove("paused");
   }
 
   const site = state.site;
@@ -140,7 +152,6 @@ function renderState(state) {
     recent.prepend(header);
   }
 
-  $("pauseBtn").textContent = paused ? "Resume protection" : "Pause protection";
   renderProviders(state);
 }
 
@@ -162,16 +173,19 @@ $("sweepBtn").addEventListener("click", async () => {
   note("Sweeping…");
   const result = await send({ type: "sweepNow" });
   if (result?.ok) {
-    note(`Scanned ${result.summary?.scanned ?? 0}, removed ${result.summary?.removed ?? 0}.`);
+    if (result.summary?.paused) note("Scanning is off. Turn the switch on to sweep.");
+    else note(`Scanned ${result.summary?.scanned ?? 0}, removed ${result.summary?.removed ?? 0}.`);
   }
   await refresh();
 });
 
-$("pauseBtn").addEventListener("click", async () => {
-  const state = await send({ type: "getState", url: currentUrl });
-  const next = !state?.settings?.killSwitch;
-  await send({ type: "setKillSwitch", value: next });
-  note(next ? "Protection paused. Cookies will not be removed." : "Protection resumed.");
+$("scanToggle").addEventListener("change", async () => {
+  const enable = $("scanToggle").checked;
+  note(enable ? "Turning scanning on — sweeping…" : "Scanning off. Cookies are left alone.");
+  const result = await send({ type: "setKillSwitch", value: !enable });
+  if (enable && result?.ok) {
+    note(`Scanning on. Scanned ${result.summary?.scanned ?? 0}, removed ${result.summary?.removed ?? 0}.`);
+  }
   await refresh();
 });
 

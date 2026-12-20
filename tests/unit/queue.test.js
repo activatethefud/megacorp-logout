@@ -67,6 +67,27 @@ test("handler failure is routed to onError and does not break the queue", async 
   assert.equal(queue.stats().failed, 1);
 });
 
+test("clearPending drops queued work and lets idle resolve", async () => {
+  const started = [];
+  const queue = createActionQueue({
+    handler: async (payload) => {
+      started.push(payload);
+      await delay(20);
+    },
+    concurrency: 1,
+  });
+  queue.enqueue("a", 1);
+  queue.enqueue("b", 2);
+  queue.enqueue("c", 3);
+  await delay(1);
+  assert.equal(queue.clearPending(), 2);
+  await queue.idle();
+  assert.deepEqual(started, [1]);
+  assert.equal(queue.enqueue("d", 4), true);
+  await queue.idle();
+  assert.deepEqual(started, [1, 4]);
+});
+
 test("drops work above maxPending and reports it", async () => {
   const started = [];
   const queue = createActionQueue({

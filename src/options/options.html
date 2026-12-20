@@ -108,9 +108,13 @@
           <input id="aggressiveToggle" type="checkbox" />
         </div>
         <div class="setting-row">
-          <label for="killSwitchToggle">Pause all protection (kill switch)</label>
+          <label for="killSwitchToggle">Stop scanning for logins (protection off)</label>
           <input id="killSwitchToggle" type="checkbox" />
         </div>
+        <p class="muted">
+          While off, no cookie lookups or sweeps run; cookies are left untouched. Turning it back on sweeps
+          immediately and resumes enforcement.
+        </p>
         <p class="muted">
           Aggressive mode can cause consent-dialog loops on some sites. Leave it off unless you know why you
           need it.

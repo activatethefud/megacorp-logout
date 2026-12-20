@@ -52,6 +52,16 @@ export function createActionQueue({ handler, concurrency = 4, maxPending = 200, 
       pump();
       return true;
     },
+    clearPending() {
+      const dropped = pending.size;
+      pending.clear();
+      if (active === 0) {
+        const resolvers = idleResolvers;
+        idleResolvers = [];
+        for (const resolve of resolvers) resolve();
+      }
+      return dropped;
+    },
     idle() {
       if (active === 0 && pending.size === 0) return Promise.resolve();
       return new Promise((resolve) => idleResolvers.push(resolve));

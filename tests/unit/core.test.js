@@ -250,18 +250,54 @@ test("permanent provider allow and site allow keep cookies", async () => {
   assert.equal(await pollUntil(() => !fake.cookies.has(cookieKey(b))), true);
 });
 
-test("kill switch pauses removals; sweep respects it too", async () => {
+test("switch off stops all scanning; does not remove or sweep", async () => {
   const { fake, core } = await setup();
-  await core.handleMessage({ type: "setKillSwitch", value: true });
+  const off = await core.handleMessage({ type: "setKillSwitch", value: true });
+  assert.equal(off.ok, true);
+  assert.equal(off.summary, null);
+
+  // Watcher does not even look at the cookie while off.
   const cookie = fake.addCookie(makeCookie());
   core.onCookieChanged({ removed: false, cookie });
-  const summary = await core.sweep("manual");
-  assert.equal(summary.removed, 0);
+  await new Promise((r) => setTimeout(r, 60));
   assert.equal(fake.cookies.has(cookieKey(cookie)), true);
 
-  await core.handleMessage({ type: "setKillSwitch", value: false });
-  assert.equal(await pollUntil(async () => (await core.sweep("manual")).removed === 1), true);
-  assert.equal(fake.cookies.has(cookieKey(cookie)), false);
+  // Sweeps are skipped without enumerating cookies.
+  let getAllCalls = 0;
+  const originalGetAll = fake.api.cookies.getAll;
+  fake.api.cookies.getAll = async (...args) => {
+    getAllCalls += 1;
+    return originalGetAll(...args);
+  };
+  const summary = await core.sweep("manual");
+  fake.api.cookies.getAll = originalGetAll;
+  assert.equal(summary.paused, true);
+  assert.equal(summary.scanned, 0);
+  assert.equal(summary.removed, 0);
+  assert.equal(getAllCalls, 0);
+  assert.equal(fake.cookies.has(cookieKey(cookie)), true);
+});
+
+test("switch back on resumes scanning and immediately sweeps what appeared while off", async () => {
+  const { fake, core } = await setup();
+  await core.handleMessage({ type: "setKillSwitch", value: true });
+  const whileOff = fake.addCookie(makeCookie());
+  const unrelated = fake.addCookie(makeCookie({ name: "keep-me", domain: "example.com", secure: false }));
+  await new Promise((r) => setTimeout(r, 40));
+  assert.equal(fake.cookies.has(cookieKey(whileOff)), true);
+
+  const on = await core.handleMessage({ type: "setKillSwitch", value: false });
+  assert.equal(on.ok, true);
+  assert.equal(on.summary.paused, undefined);
+  assert.equal(on.summary.reason, "resume");
+  assert.equal(on.summary.removed, 1);
+  assert.equal(fake.cookies.has(cookieKey(whileOff)), false);
+  assert.equal(fake.cookies.has(cookieKey(unrelated)), true);
+
+  // Normal watcher behaviour is back.
+  const after = fake.addCookie(makeCookie({ name: "HSID" }));
+  core.onCookieChanged({ removed: false, cookie: after });
+  assert.equal(await pollUntil(() => !fake.cookies.has(cookieKey(after))), true);
 });
 
 test("sweep removes matched cookies in every store and partition, leaves unrelated", async () => {

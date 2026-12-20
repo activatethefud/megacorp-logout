@@ -157,7 +157,10 @@ export function createCore(api) {
       }
       let text = "";
       let color = null;
-      if (nearest !== Infinity) {
+      if (state.settings?.killSwitch === true) {
+        text = "OFF";
+        color = "#64748b";
+      } else if (nearest !== Infinity) {
         const minutes = Math.max(1, Math.ceil(nearest / 60_000));
         text = `${minutes}m`;
         color = "#b45309";
@@ -271,6 +274,8 @@ export function createCore(api) {
 
   const queue = createActionQueue({
     handler: async (payload) => {
+      // Protection was switched off after this task was queued: drop it.
+      if (state.settings?.killSwitch === true) return;
       await performRemoval(payload.cookie, payload.match, payload.reason ?? "watch");
     },
     concurrency: 4,
@@ -283,6 +288,8 @@ export function createCore(api) {
   /** Called for every non-removed cookie change event. Decision is synchronous. */
   function onCookieChanged(change) {
     if (!change || change.removed === true) return;
+    // Scanning is off: do nothing at all until the switch is turned back on.
+    if (state.settings?.killSwitch === true) return;
     const cookie = change.cookie;
     if (!cookie) return;
     const match = state.engine?.match(cookie);
@@ -347,6 +354,11 @@ export function createCore(api) {
   }
 
   async function runSweep(reason) {
+    // Scanning is off: do not enumerate cookies at all.
+    if (state.settings?.killSwitch === true) {
+      await pruneExpiredTempAllows();
+      return { reason, paused: true, scanned: 0, matched: 0, removed: 0, failed: 0, skipped: 0 };
+    }
     const cookies = await getAllCookies();
     let matched = 0;
     let removed = 0;
@@ -591,11 +603,19 @@ export function createCore(api) {
       }
 
       case "setKillSwitch": {
+        const wasPaused = state.settings.killSwitch === true;
+        const willPause = msg.value === true;
+        if (willPause && !wasPaused) queue.clearPending();
         await updateSettings((current) => {
-          current.killSwitch = msg.value === true;
+          current.killSwitch = willPause;
           return current;
         });
-        return { ok: true };
+        let summary = null;
+        if (!willPause && wasPaused) {
+          // Back to normal operations: catch anything that appeared while off.
+          summary = await sweep("resume");
+        }
+        return { ok: true, summary };
       }
 
       case "setAggressive": {
