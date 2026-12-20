@@ -84,5 +84,15 @@ state tied to IP/UA/device. The knowledge base is a moving target; the design
 keeps signatures in data and iteration cheap. There is no claim of defeating
 a determined platform; the goal is removing the *default, passive* mega-corp
 identity layer from everyday browsing. For stronger guarantees, combine with:
-uBlock Origin (blocks pixel requests), Firefox strict ETP / multi-account
-containers, DNS filtering, and — where the threat warrants — Tor Browser.
+uBlock Origin (blocks pixel requests), strict tracking protection /
+multi-account containers, DNS filtering, and — where the threat warrants —
+Tor Browser.
+
+**Recommended browser:** [LibreWolf](https://librewolf.net/) — a privacy- and
+security-hardened Firefox fork with telemetry disabled, anti-fingerprinting
+defaults and stricter tracking protection. It also honours
+`xpinstall.signatures.required = false`, so this unsigned add-on can be
+installed from a file and kept across restarts (standard Firefox Release and
+Beta refuse unsigned persistent installs; ESR, Developer Edition and Nightly
+require the same preference). If you are choosing a browser for this add-on,
+use LibreWolf.

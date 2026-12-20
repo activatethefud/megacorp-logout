@@ -8,25 +8,40 @@ integration harness from `docs/TESTING.md` is the next implementation step.
 
 ## Install
 
-[![Install MegaCorp Logout for Firefox](docs/install-button.svg)](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)
+[![Install MegaCorp Logout for LibreWolf / Firefox](docs/install-button.svg)](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)
 [![Install from file](docs/install-file-button.svg)](https://github.com/activatethefud/megacorp-logout/raw/main/dist/megacorp-logout.xpi)
 
-**→ [Download the latest release `.xpi`](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)** · **→ [Download `dist/megacorp-logout.xpi` from the repo](https://github.com/activatethefud/megacorp-logout/raw/main/dist/megacorp-logout.xpi)** (Firefox 142+)
+**→ [Download the latest release `.xpi`](https://github.com/activatethefud/megacorp-logout/releases/latest/download/megacorp-logout.xpi)** · **→ [Download `dist/megacorp-logout.xpi` from the repo](https://github.com/activatethefud/megacorp-logout/raw/main/dist/megacorp-logout.xpi)** (Firefox-family 142+: LibreWolf, Firefox ESR/Developer Edition/Nightly)
 
 The same `megacorp-logout.xpi` file is shipped in two places so it can be installed from a file: it is tracked in the repo at [`dist/megacorp-logout.xpi`](dist/megacorp-logout.xpi) and attached to every GitHub release.
 
+> [!TIP]
+> **Recommended browser: [LibreWolf](https://librewolf.net/).**
+> LibreWolf is a privacy- and security-hardened Firefox fork (telemetry disabled, anti-fingerprinting defaults, tracking protection tuned for privacy) and it **honours `xpinstall.signatures.required = false`**, so this unsigned add-on can be installed from a file and kept across restarts — unlike standard Firefox Release/Beta, which block unsigned add-ons with no override. Current LibreWolf releases track Firefox (162.x at the time of writing), comfortably above this add-on's Firefox 142 minimum. If you care about the goals of this project enough to keep mega-corp logins out of your browser, LibreWolf is the browser this add-on is meant for.
+
+### Install in LibreWolf (recommended)
+
+1. Download `megacorp-logout.xpi` (either link above; right-click → *Save Link As…* if your browser tries to preview it).
+2. In LibreWolf, open `about:config` and set `xpinstall.signatures.required` to `false`.
+3. Restart LibreWolf so the preference is picked up.
+4. Open `about:addons` → gear icon → **Install Add-on From File…** → choose `megacorp-logout.xpi` (or drag the file into the LibreWolf window).
+5. The add-on stays installed across restarts and keeps working after browser updates.
+
+> [!NOTE]
+> `xpinstall.signatures.required = false` disables Mozilla's add-on signature check for *all* add-ons in that profile, so only install `.xpi` files from sources you trust. LibreWolf maintainers confirm this install path in [issue #2017](https://codeberg.org/librewolf/issues/issues/2017) and [issue #1714](https://codeberg.org/librewolf/issues/issues/1714); standard Firefox Release/Beta ignore that preference.
+
+### Install in Firefox (ESR / Developer Edition / Nightly)
+
 > [!WARNING]
-> **Unsigned add-on — persistent installation requires Firefox ESR or a Developer/Nightly build.**
-> MegaCorp Logout is **not signed by Mozilla** yet. Firefox Release and Beta refuse to install unsigned add-ons persistently and provide **no preference to override this**. To install this `.xpi` from a file and keep it across restarts, you need one of:
+> **Unsigned add-on — persistent installation in Firefox requires Firefox ESR or a Developer/Nightly build.**
+> MegaCorp Logout is **not signed by Mozilla** yet. Firefox Release and Beta refuse to install unsigned add-ons persistently and provide **no preference to override this**. To install this `.xpi` from a file and keep it across restarts in Firefox, you need one of:
 > - **Firefox ESR** — a version ≥ 142 (current ESR is 153.x), with `xpinstall.signatures.required` set to `false` in `about:config`;
 > - **Firefox Developer Edition** or **Firefox Nightly**, with `xpinstall.signatures.required` set to `false` in `about:config`;
 > - an unbranded Firefox build, which exposes the same preference.
 >
 > On standard Firefox Release (and Beta) the only option is a **temporary load** through `about:debugging`, which is removed when Firefox restarts. This matches Mozilla's extension-signing policy: Release and Beta have no signature override; ESR, Developer Edition and Nightly expose `xpinstall.signatures.required`.
 
-### Install from a downloaded file
-
-1. Download `megacorp-logout.xpi` (either link above; right-click → *Save Link As…* if your browser tries to preview it).
+1. Download `megacorp-logout.xpi`.
 2. **Firefox ESR ≥ 142, Developer Edition or Nightly:** set `xpinstall.signatures.required` to `false` in `about:config`, then open `about:addons` → gear icon → **Install Add-on From File…** (or drag the `.xpi` into the Firefox window). It stays installed across restarts. (Plain Beta does not allow this — only ESR, Developer Edition, Nightly and unbranded builds do.)
 3. **Standard Firefox (Release or Beta):** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → select the `.xpi`. It works until Firefox is restarted, because the add-on is not signed.
 4. Once the add-on is signed through AMO, regular Firefox can install the file persistently as well; the install button will then point at the signed AMO listing.
